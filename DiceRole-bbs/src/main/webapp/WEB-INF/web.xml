@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://xmlns.jcp.org/xml/ns/javaee"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd"
+	id="WebApp_ID" version="4.0">
+	<display-name>DiceRole-bbs</display-name>
+	<welcome-file-list>
+		<welcome-file>index.html</welcome-file>
+		<welcome-file>index.jsp</welcome-file>
+		<welcome-file>index.htm</welcome-file>
+		<welcome-file>default.html</welcome-file>
+		<welcome-file>default.jsp</welcome-file>
+		<welcome-file>default.htm</welcome-file>
+	</welcome-file-list>
+	
+	<!-- Servlet -->
+	<!-- DisplayThreadsServlet -->
+	<servlet>
+		<servlet-name>displayThreadsServlet</servlet-name>
+		<servlet-class>DisplayThreadsServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>displayThreadsServlet</servlet-name>
+		<url-pattern>/displayThreadsServlet</url-pattern>
+	</servlet-mapping>
+	<!-- CreateThreadServlet -->
+	<servlet>
+		<servlet-name>createThreadServlet</servlet-name>
+		<servlet-class>CreateThreadServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>createThreadServlet</servlet-name>
+		<url-pattern>/createThreadServlet</url-pattern>
+	</servlet-mapping>
+	<!-- DisplayResponsesServlet -->
+	<servlet>
+		<servlet-name>displayResponsesServlet</servlet-name>
+		<servlet-class>DisplayResponsesServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>displayResponsesServlet</servlet-name>
+		<url-pattern>/displayResponsesServlet</url-pattern>
+	</servlet-mapping>
+	<!-- PostResponseServlet -->
+	<servlet>
+		<servlet-name>postResponseServlet</servlet-name>
+		<servlet-class>PostResponseServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>postResponseServlet</servlet-name>
+		<url-pattern>/postResponseServlet</url-pattern>
+	</servlet-mapping>
+	<!-- AdminServlet -->
+	<servlet>
+		<servlet-name>adminServlet</servlet-name>
+		<servlet-class>AdminServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>adminServlet</servlet-name>
+		<url-pattern>/adminServlet</url-pattern>
+	</servlet-mapping>
+	<!-- UpdateThreadServlet -->
+	<servlet>
+		<servlet-name>changeThreadFlagServlet</servlet-name>
+		<servlet-class>ChangeThreadFlagServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>changeThreadFlagServlet</servlet-name>
+		<url-pattern>/changeThreadFlagServlet</url-pattern>
+	</servlet-mapping>
+	<!-- UpdateResponseServlet -->
+	<servlet>
+		<servlet-name>changeResponseFlagServlet</servlet-name>
+		<servlet-class>ChangeResponseFlagServlet</servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>changeResponseFlagServlet</servlet-name>
+		<url-pattern>/changeResponseFlagServlet</url-pattern>
+	</servlet-mapping>
+	
+	
+	<!-- jsp -->
+	<!-- index.jsp -->
+	<servlet>
+		<servlet-name>index</servlet-name>
+		<jsp-file>/index.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>index</servlet-name>
+		<url-pattern>/index</url-pattern>
+	</servlet-mapping>
+	<!-- displayThreads.jsp -->
+	<servlet>
+		<servlet-name>displayThreads</servlet-name>
+		<jsp-file>/displayThreads.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>displayThreads</servlet-name>
+		<url-pattern>/displayThreads</url-pattern>
+	</servlet-mapping>
+	<!-- createThread.jsp -->
+	<servlet>
+		<servlet-name>createThread</servlet-name>
+		<jsp-file>/createThread.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>createThread</servlet-name>
+		<url-pattern>/createThread</url-pattern>
+	</servlet-mapping>
+	<!-- displayResponses.jsp -->
+	<servlet>
+		<servlet-name>displayResponses</servlet-name>
+		<jsp-file>/displayResponses.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>displayResponses</servlet-name>
+		<url-pattern>/displayResponses</url-pattern>
+	</servlet-mapping>
+	<!-- admin.jsp -->
+	<servlet>
+		<servlet-name>admin</servlet-name>
+		<jsp-file>/admin.jsp</jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>admin</servlet-name>
+		<url-pattern>/admin</url-pattern>
+	</servlet-mapping>
+	
+	<!-- error.jsp -->
+	<error-page>
+        <exception-type>javax.servlet.ServletException</exception-type>
+        <location>/error.jsp</location>
+    </error-page>
+    <!-- 404.jsp -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/notFound.jsp</location>
+    </error-page>
+    <!-- 500.jsp -->
+    <error-page>
+        <error-code>500</error-code>
+        <location>/internalServerError.jsp</location>
+    </error-page>
+	
+	<!-- Servlet template -->
+	<!-- 
+	<servlet>
+		<servlet-name></servlet-name>
+		<servlet-class></servlet-class>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name></servlet-name>
+		<url-pattern></url-pattern>
+	</servlet-mapping>
+	-->
+	<!-- JSP template -->
+	<!--
+	<servlet>
+		<servlet-name></servlet-name>
+		<jsp-file></jsp-file>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name></servlet-name>
+		<url-pattern></url-pattern>
+	</servlet-mapping>
+	-->
+	<!-- ステータスコードに対応したエラーページの定義 -->
+    <!--
+    <error-page>
+        <error-code>404</error-code>
+        <location>/notfound.jsp</location>
+    </error-page>
+    -->
+    <!-- 例外に対応したエラーページの定義 -->
+    <!--
+    <error-page>
+        <exception-type>javax.servlet.ServletException</exception-type>
+        <location>/error.jsp</location>
+    </error-page>
+    -->
+</web-app>

@@ -1,0 +1,284 @@
+/*================= フォントの設定 =================*/
+@font-face {
+    font-family: 'YuzuFont';
+    src: url('../font/Otsutome_font_ver3_16/OtsutomeFont_Ver3_16.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Font2';
+    src: url('../font/Satisfy-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+/*================= 全体のフォント設定 =================*/
+body {
+    font-family: 'YuzuFont', 'Font2', sans-serif;
+    /* overflow-y: hidden; */
+}
+
+/*================= ヘッダーのスタイル =================*/
+header {
+    position: relative;
+    width: 100%;
+    z-index: 3;
+    background: rgba(214, 237, 240, 0.8);
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    height: 150px;
+    overflow: hidden
+}
+
+/*================= メインヘッダーのレイアウト =================*/
+.main_header {
+    display: flex;
+    justify-content: space-between; 
+    align-items: center;            
+    width: 100%;
+    font-size: 20px;
+    overflow: visible;
+}
+.main_header h1 {
+    font-size: 28px; 
+    color: #2a2a2a;
+    margin: 2px;
+    line-height: 1; 
+    height: auto; 
+}
+
+/*================= ロゴ部分の配置調整 =================*/
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: 60px;
+}
+
+/* ロゴのサイズと角丸設定 */
+.site-logo video {
+    width: 120px;
+    height: auto;
+    border-radius: 50%;
+}
+
+/*================= メニューの配置 =================*/
+.row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    padding-right: 100px;
+}
+
+/*================= ナビゲーションメニューのスタイル =================*/
+ul {
+    display: flex;
+    gap: 15px;
+    list-style: none;
+}
+/*================= メニューボタンのデザイン =================*/
+ul li a {
+    color: #32322e;
+    text-decoration: none;
+    padding: 10px 15px;
+    border: 2px solid rgba(231, 100, 18, 0.5);
+    border-radius: 8px;
+    background-color: rgba(9, 193, 239, 0.2);
+    backdrop-filter: blur(5px);
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+}
+
+ul li a:hover,
+ul li a:focus,
+ul li a.active { 
+    background: linear-gradient(135deg, #f06, #ff9800);
+    color: #fff !important;
+    border-color: transparent;
+    transform: scale(1.1);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+/*================= サイコロアニメーションの設定 =================*/
+.dice {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    opacity: 0.5; 
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+}
+/* 各サイコロの動き設定 */
+.dice1 { background-image: url('../image/dice2.jpg'); animation: move1 18s infinite linear; }
+.dice2 { background-image: url('../image/dice2.jpg'); animation: move2 16s infinite linear; }
+.dice3 { background-image: url('../image/dice2.jpg'); animation: move3 14s infinite linear; }
+.dice4 { background-image: url('../image/dice2.jpg'); animation: move4 12s infinite linear; }
+.dice5 { background-image: url('../image/dice2.jpg'); animation: move5 10s infinite linear; }
+.dice6 { background-image: url('../image/dice2.jpg'); animation: move6 15s infinite linear; }
+.dice7 { background-image: url('../image/dice2.jpg'); animation: move7 12s infinite linear; }
+
+@keyframes move1 {
+    0% { transform: translate(0vw, 0vh) rotate(0); }
+    25% { transform: translate(0vw, -10vh) rotate(90deg); }
+    50% { transform: translate(60vw, 10vh) rotate(180deg); }
+    75% { transform: translate(90vw, -5vh) rotate(270deg); }
+    100% { transform: translate(0vw, 0vh) rotate(360deg); }
+}
+
+@keyframes move2 {
+    0% { transform: translate(100vw, 10vh) rotate(0); }
+    25% { transform: translate(0vw, -15vh) rotate(-90deg); }
+    50% { transform: translate(50vw, 15vh) rotate(-180deg); }
+    75% { transform: translate(20vw, -10vh) rotate(-270deg); }
+    100% { transform: translate(100vw, 10vh) rotate(-360deg); }
+}
+
+@keyframes move3 {
+    0% { transform: translate(0vw, 20vh) rotate(0); }
+    25% { transform: translate(25vw, -20vh) rotate(120deg); }
+    50% { transform: translate(50vw, 20vh) rotate(240deg); }
+    75% { transform: translate(75vw, -15vh) rotate(360deg); }
+    100% { transform: translate(0vw, 20vh) rotate(480deg); }
+}
+
+@keyframes move4 {
+    0% { transform: translate(100vw, -10vh) rotate(0); }
+    25% { transform: translate(70vw, 20vh) rotate(180deg); }
+    50% { transform: translate(40vw, -20vh) rotate(360deg); }
+    75% { transform: translate(10vw, 15vh) rotate(540deg); }
+    100% { transform: translate(100vw, -10vh) rotate(720deg); }
+}
+
+@keyframes move5 {
+    0% { transform: translate(0vw, -15vh) rotate(0); }
+    25% { transform: translate(20vw, 25vh) rotate(100deg); }
+    50% { transform: translate(50vw, -25vh) rotate(200deg); }
+    75% { transform: translate(80vw, 20vh) rotate(300deg); }
+    100% { transform: translate(0vw, -15vh) rotate(400deg); }
+}
+
+@keyframes move6 {
+    0% { transform: translate(100vw, 5vh) rotate(0); }
+    25% { transform: translate(75vw, -10vh) rotate(-110deg); }
+    50% { transform: translate(50vw, 10vh) rotate(-220deg); }
+    75% { transform: translate(25vw, -5vh) rotate(-330deg); }
+    100% { transform: translate(100vw, 5vh) rotate(-440deg); }
+}
+
+@keyframes move7 {
+    0% { transform: translate(50vw, 0vh) rotate(0); }
+    25% { transform: translate(70vw, 30vh) rotate(140deg); }
+    50% { transform: translate(30vw, -30vh) rotate(280deg); }
+    75% { transform: translate(10vw, 10vh) rotate(420deg); }
+    100% { transform: translate(50vw, 0vh) rotate(560deg); }
+}
+
+
+/*-----------------main--------------*/
+.thread-title {
+    font-size: 36px;
+    font-weight: bold;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.search-container {
+    display: flex;
+    justify-content: flex-end; 
+    align-items: center;
+    gap: 12px;
+    width: 70%; 
+    margin: 0 auto 10px auto; 
+}
+
+.search-container input {
+    padding: 10px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.search-container button {
+    background: orange;
+    border: none;
+    padding: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+
+.thread-list {
+    width: 70%;
+    margin: 20px auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+    border: 1px solid #ddd;
+}
+
+.thread-item {
+    display: flex;
+    align-items: center;
+    border-bottom: 1px solid #ddd;
+    padding: 15px;
+}
+
+.thread-item:last-child {
+    border-bottom: none;
+}
+
+.thread-number {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FF5733;
+    margin-right: 15px;
+}
+
+.thread-content {
+    flex-grow: 1;
+}
+
+.thread-title-text {
+    font-size: 24px;
+    font-weight: bold;
+    color: #d9534f;
+}
+/*================= スクロールボタンのスタイル =================*/
+.scroll-btn-container {
+    position: fixed;
+    bottom: 40px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.scroll-btn {
+    padding: 7px 12px; 
+    font-size: 12px; 
+    font-weight: 500;
+    background: linear-gradient(145deg, #485a69, #b1dcff); 
+    color: white;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px; 
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), inset 0px 0px 6px rgba(255, 255, 255, 0.3); 
+    transition: all 0.25s ease-in-out;
+}
+/* ホバー時のエフェクト */
+.scroll-btn:hover {
+    background: linear-gradient(145deg, #3f4b55, #5A97C2); 
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25), inset 0px 0px 10px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px); 
+}
+/*================= ページ上部・下部のスペース =================*/
+#top, #bottom {
+    height: 1px; 
+}

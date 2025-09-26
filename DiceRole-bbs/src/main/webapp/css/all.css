@@ -1,0 +1,386 @@
+/*================= フォントの設定 =================*/
+@font-face {
+    font-family: 'YuzuFont';
+    src: url('../font/Otsutome_font_ver3_16/OtsutomeFont_Ver3_16.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Font2';
+    src: url('../font/Satisfy-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/*=================フォント全体にする======================*/
+body {
+    font-family: 'YuzuFont', 'Font2', sans-serif;
+    /* overflow-y: hidden; */
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  padding: 0;
+}
+
+
+/*========= ヘッダー設定 ========*/
+header {
+    position: relative;
+    width: 100%;
+    z-index: 3;
+    background: rgba(214, 237, 240, 0.8);
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    height: auto;
+    overflow: hidden;
+}
+
+/* ================= MAIN HEADER ================= */
+.main_header {
+    display: flex; 
+    align-items: center;
+    justify-content: flex-start; 
+    width: 100%;
+    font-size: 20px;
+    gap: 15px; 
+}
+
+/* ================= LOGO ================= */
+.site-logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+    margin-left: 60px;
+}
+
+.site-logo video {
+    width: 120px; 
+    height: auto;
+    border-radius: 50%;
+}
+
+/* ================= HEADER H1 (DICEROLE-BBS) ================= */
+.main_header h1 {
+    font-size: 28px;
+    color: #2a2a2a;
+    margin: 0;
+    line-height: 1;
+    height: auto;
+}
+
+
+/* ================= BUTTON CONTAINER ================= */
+.button-container {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    display: flex;
+    gap: 22px;
+}
+
+/* ================= BUTTON STYLE ================= */
+.custom-button {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #494242;
+    text-decoration: none;
+    border-radius: 8px;
+    
+    /* Transparent background with blur effect */
+    background-color: rgba(59, 200, 235, 0.2);
+    backdrop-filter: blur(10px);
+    
+    /* Border */
+    border: 2px solid rgba(230, 190, 125, 0.8);
+    
+    /* Effect */
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    
+    /* Light glow */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* ================= BUTTON HOVER EFFECT ================= */
+.custom-button:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: #fff !important;
+    border-color: transparent;
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================= RESPONSIVE DESIGN（サイズ適応） ================= */
+
+@media screen and (max-width: 1024px) {
+  /* 調整検索入力フィールドの幅 */
+      .search-input {
+        width: 200px;
+    }
+    .search-dropdown {
+        width: 180px;
+    }
+     /* ボタンのパディングとフォントサイズ */
+    .reset-button,
+    .search-button,
+    .custom-button {
+        padding: 10px 16px;
+    }
+    .custom-button {
+        font-size: 16px;
+    }
+ /* ロゴサイズの調整 */
+     .site-logo video {
+        width: 90px;
+    }
+ /* ボタンコンテナの位置調整 */
+    .button-container {
+        right: 30px;
+        top: 40px;
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+     /* 検索フォームのレイアウト調整 */
+	.search-form label {
+	       display: block;
+	       font-size: 16px;
+	       font-weight: bold;
+	       text-align: center;
+	       width: 70%;
+	   }
+    .search-form {
+        width: 100%;
+        right: 0;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+		position: static;
+        flex-wrap: nowrap;
+    }
+    .search-input {
+        width: 130px;
+        padding: 10px;
+    }
+    .search-dropdown {
+        width: 150px;
+    }
+  /* ボタンのパディングとフォントサイズ調整 */
+      .reset-button,
+    .search-button,
+    .custom-button {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+ /* ヘッダーのレイアウト変更 */
+     .main_header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .site-logo {
+        margin-left: 0;
+        justify-content: center;
+    }
+    .site-logo video {
+        width: 80px;
+    }
+    /* ボタンコンテナの配置とデザイン調整 */
+        .button-container {
+        position: static;
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+	.search-form label {
+	       display: block;
+	       font-size: 16px;
+	       font-weight: bold;
+	       text-align: center;
+	       width: 70%;
+	   }
+    /* 検索フォームのレイアウトを縦方向に変更 */
+        .search-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        position: static;
+        margin-top: 20px;
+		
+    }
+  /* ボタン　コンソール */
+  	.search-input {
+	       width: 70%;
+	       max-width: 320px;
+	       padding: 10px;
+	       font-size: 14px;
+	   }
+
+	   .search-dropdown {
+	       width: 100%;
+	       max-width: 320px;
+	   }
+
+	   .search-select {
+	       font-size: 16px;
+	       padding: 10px;
+	   }
+
+	   .reset-button,
+	   .search-button {
+	       width: 100%;
+	       max-width: 320px;
+	       padding: 12px;
+	       font-size: 16px;
+	   }
+}
+
+/*=================DICE設定 =================*/
+.dice {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    opacity: 0.5; 
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+}
+/* DICEの動き */
+.dice1 { background-image: url('../image/dice2.jpg'); animation: move1 18s infinite linear; }
+.dice2 { background-image: url('../image/dice2.jpg'); animation: move2 16s infinite linear; }
+.dice3 { background-image: url('../image/dice2.jpg'); animation: move3 14s infinite linear; }
+.dice4 { background-image: url('../image/dice2.jpg'); animation: move4 12s infinite linear; }
+.dice5 { background-image: url('../image/dice2.jpg'); animation: move5 10s infinite linear; }
+.dice6 { background-image: url('../image/dice2.jpg'); animation: move6 15s infinite linear; }
+.dice7 { background-image: url('../image/dice2.jpg'); animation: move7 12s infinite linear; }
+
+@keyframes move1 {
+    0% { transform: translate(0vw, 0vh) rotate(0); }
+    25% { transform: translate(0vw, -10vh) rotate(90deg); }
+    50% { transform: translate(60vw, 10vh) rotate(180deg); }
+    75% { transform: translate(90vw, -5vh) rotate(270deg); }
+    100% { transform: translate(0vw, 0vh) rotate(360deg); }
+}
+
+@keyframes move2 {
+    0% { transform: translate(100vw, 10vh) rotate(0); }
+    25% { transform: translate(0vw, -15vh) rotate(-90deg); }
+    50% { transform: translate(50vw, 15vh) rotate(-180deg); }
+    75% { transform: translate(20vw, -10vh) rotate(-270deg); }
+    100% { transform: translate(100vw, 10vh) rotate(-360deg); }
+}
+
+@keyframes move3 {
+    0% { transform: translate(0vw, 20vh) rotate(0); }
+    25% { transform: translate(25vw, -20vh) rotate(120deg); }
+    50% { transform: translate(50vw, 20vh) rotate(240deg); }
+    75% { transform: translate(75vw, -15vh) rotate(360deg); }
+    100% { transform: translate(0vw, 20vh) rotate(480deg); }
+}
+
+@keyframes move4 {
+    0% { transform: translate(100vw, -10vh) rotate(0); }
+    25% { transform: translate(70vw, 20vh) rotate(180deg); }
+    50% { transform: translate(40vw, -20vh) rotate(360deg); }
+    75% { transform: translate(10vw, 15vh) rotate(540deg); }
+    100% { transform: translate(100vw, -10vh) rotate(720deg); }
+}
+
+@keyframes move5 {
+    0% { transform: translate(0vw, -15vh) rotate(0); }
+    25% { transform: translate(20vw, 25vh) rotate(100deg); }
+    50% { transform: translate(50vw, -25vh) rotate(200deg); }
+    75% { transform: translate(80vw, 20vh) rotate(300deg); }
+    100% { transform: translate(0vw, -15vh) rotate(400deg); }
+}
+
+@keyframes move6 {
+    0% { transform: translate(100vw, 5vh) rotate(0); }
+    25% { transform: translate(75vw, -10vh) rotate(-110deg); }
+    50% { transform: translate(50vw, 10vh) rotate(-220deg); }
+    75% { transform: translate(25vw, -5vh) rotate(-330deg); }
+    100% { transform: translate(100vw, 5vh) rotate(-440deg); }
+}
+
+@keyframes move7 {
+    0% { transform: translate(50vw, 0vh) rotate(0); }
+    25% { transform: translate(70vw, 30vh) rotate(140deg); }
+    50% { transform: translate(30vw, -30vh) rotate(280deg); }
+    75% { transform: translate(10vw, 10vh) rotate(420deg); }
+    100% { transform: translate(50vw, 0vh) rotate(560deg); }
+}
+/* =============/HEADER 終わり================ */
+
+/*=============== ページング処理 ===============*/
+.paging{
+	display: flex;
+	justify-content: center;
+	width: 100%;
+	margin: 40px 0px 30px;
+}
+.paging button{
+	font-size: 20px;
+	margin: 5px 15px;
+	padding: 10px;
+	transition: all 0.2s ease-in-out;
+}
+.paging button:hover{
+	color: #dff70a;
+    background: linear-gradient(135deg, #ff4500, #ff8800);
+	text-shadow: 4px 4px 10px rgba(255, 69, 0, 0.7);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+.current-page-number{
+	margin: auto 35px;
+	font-size: 35px;
+}
+/*=============== ページング処理 終わり ===============*/
+
+/*================= スクロールボタンのスタイル =================*/
+.scroll-btn-container {
+    position: fixed;
+    bottom: 40px;
+    right: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.scroll-btn {
+    padding: 7px 12px; 
+    font-size: 12px; 
+    font-weight: 500;
+    background: linear-gradient(145deg, #485a69, #b1dcff); 
+    color: white;
+    border: none;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: 6px; 
+    box-shadow: 1px 2px 4px rgba(0, 0, 0, 0.2), inset 0px 0px 6px rgba(255, 255, 255, 0.3); 
+    transition: all 0.25s ease-in-out;
+}
+/* ホバー時のエフェクト */
+.scroll-btn:hover {
+    background: linear-gradient(145deg, #3f4b55, #5A97C2); 
+    box-shadow: 2px 3px 6px rgba(0, 0, 0, 0.25), inset 0px 0px 10px rgba(255, 255, 255, 0.3);
+    transform: translateY(-2px); 
+}
+/*================= ページ上部・下部のスペース =================*/
+#top, #bottom {
+    height: 1px; 
+}
+
+/*================= スクロールボタンのスタイル終わり =================*/

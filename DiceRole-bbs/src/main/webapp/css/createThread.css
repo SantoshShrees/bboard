@@ -1,0 +1,130 @@
+/* ==============================
+   フォーム (Form Styles)
+   ============================== */
+   .createThreadWapper {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    max-width: 700px;
+    width: 100%;
+    text-align: center;
+    margin: 50px auto;
+}
+
+
+.createThreadWapper form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+}
+
+/* Label */
+.input-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    text-align: left;
+    width: 100%;
+    display: block;
+}
+
+/* Input field */
+.input-field, .textarea-field {
+    width: 100%;
+    padding: 10px;
+    font-size: 20px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background-color: rgba(251, 251, 251, 0.9);
+    color: #494242;
+    transition: all 0.3s ease-in-out;
+    text-align: left;
+}
+.input-field::placeholder,.textarea-field::placeholder{
+    color: rgba(0, 0, 0, 0.3); 
+}
+.textarea-field {
+    height: 150px;
+    resize: vertical; 
+    word-wrap: break-word; 
+    white-space: pre-wrap; 
+    font-size: 16px;
+    line-height: 1.5; 
+    padding: 10px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    font-family: 'YuzuFont', 'Font2', sans-serif;
+}
+
+
+/* Hover & focus */
+.input-field:focus,
+.textarea-field:focus {
+    border-color: #ff8800;
+    box-shadow: 0 0 8px rgba(255, 136, 0, 0.7);
+}
+
+/* ==============================
+    "作成"
+   ============================== */
+.submit-button {
+    font-size: 18px;
+    font-weight: bold;
+    color: black;
+    background-color: #ffaa00;
+    padding: 12px 24px;
+    border-radius: 8px;
+    display: inline-block;
+    cursor: pointer;
+    transition: 0.3s ease-in-out;
+    text-align: center;
+    border: 2px solid #ff6600;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Hover  "作成" */
+.submit-button:hover {
+    background-color: #ff8800;
+    transform: scale(1.1);
+}
+
+.hidden-submit {
+    display: none;
+}
+
+.thread-title {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #ff4500;
+    text-shadow: 4px 4px 10px rgba(255, 69, 0, 0.7);
+    margin-bottom: 25px;
+    text-transform: uppercase;
+    margin-top: 50px;
+}
+
+.message {
+    color: #d9534f;
+    font-size: 30px;
+    font-weight: bold;
+    margin: 10px 0 30px;
+}
+
+/* ==============================
+   レスポンシブ対応 (Responsive)
+   ============================== */
+@media screen and (max-width: 768px) {
+    .createThreadWapper {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .createThreadWapper {
+        width: 95%;
+    }
+}

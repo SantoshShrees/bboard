@@ -1,0 +1,624 @@
+/*================= フォントの設定 =================*/
+@font-face {
+    font-family: 'YuzuFont';
+    src: url('../font/Otsutome_font_ver3_16/OtsutomeFont_Ver3_16.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Font2';
+    src: url('../font/Satisfy-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+/*=================フォント全体にする======================*/
+body {
+    font-family: 'YuzuFont', 'Font2', sans-serif;
+    /* overflow-y: hidden; */
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+  padding: 0;
+}
+
+/*========= ヘッダー設定 ========*/
+header {
+    position: relative;
+    width: 100%;
+    z-index: 3;
+    background: rgba(214, 237, 240, 0.8);
+    padding: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border-radius: 10px;
+    height: auto;
+    overflow: hidden;
+}
+
+/* ================= MAIN HEADER ================= */
+.main_header {
+    display: flex; 
+    align-items: center;
+    justify-content: flex-start; 
+    width: 100%;
+    font-size: 20px;
+    gap: 15px; 
+}
+
+/* ================= LOGO ================= */
+.site-logo {
+    display: flex;
+    align-items: center; 
+    gap: 10px;
+    margin-left: 60px;
+}
+
+.site-logo video {
+    width: 120px; 
+    height: auto;
+    border-radius: 50%;
+}
+
+/* ================= HEADER H1 (DICEROLE-BBS) ================= */
+.main_header h1 {
+    font-size: 28px;
+    color: #2a2a2a;
+    margin: 0;
+    line-height: 1;
+    height: auto;
+}
+
+
+/* ================= BUTTON CONTAINER ================= */
+.button-container {
+    position: absolute;
+    top: 50px;
+    right: 100px;
+    display: flex;
+    gap: 22px;
+}
+
+/* ================= BUTTON STYLE ================= */
+.custom-button {
+    display: inline-block;
+    padding: 12px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #494242;
+    text-decoration: none;
+    border-radius: 8px;
+    
+    /* Transparent background with blur effect */
+    background-color: rgba(59, 200, 235, 0.2);
+    backdrop-filter: blur(10px);
+    
+    /* Border */
+    border: 2px solid rgba(230, 190, 125, 0.8);
+    
+    /* Effect */
+    transition: all 0.3s ease-in-out;
+    position: relative;
+    overflow: hidden;
+    
+    /* Light glow */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+/* ================= BUTTON HOVER EFFECT ================= */
+.custom-button:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: #fff !important;
+    border-color: transparent;
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/* ================= RESPONSIVE DESIGN（サイズ適応） ================= */
+
+@media screen and (max-width: 1024px) {
+  /* 調整検索入力フィールドの幅 */
+      .search-input {
+        width: 200px;
+    }
+    .search-dropdown {
+        width: 180px;
+    }
+     /* ボタンのパディングとフォントサイズ */
+    .reset-button,
+    .search-button,
+    .custom-button {
+        padding: 10px 16px;
+    }
+    .custom-button {
+        font-size: 16px;
+    }
+ /* ロゴサイズの調整 */
+     .site-logo video {
+        width: 90px;
+    }
+ /* ボタンコンテナの位置調整 */
+    .button-container {
+        right: 30px;
+        top: 40px;
+        gap: 15px;
+    }
+}
+
+@media screen and (max-width: 768px) {
+     /* 検索フォームのレイアウト調整 */
+	.search-form label {
+	       display: block;
+	       font-size: 16px;
+	       font-weight: bold;
+	       text-align: center;
+	       width: 70%;
+	   }
+    .search-form {
+        width: 100%;
+        right: 0;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 8px;
+		position: static;
+        flex-wrap: nowrap;
+    }
+    .search-input {
+        width: 130px;
+        padding: 10px;
+    }
+    .search-dropdown {
+        width: 150px;
+    }
+  /* ボタンのパディングとフォントサイズ調整 */
+      .reset-button,
+    .search-button,
+    .custom-button {
+        padding: 10px 14px;
+        font-size: 14px;
+    }
+ /* ヘッダーのレイアウト変更 */
+     .main_header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .site-logo {
+        margin-left: 0;
+        justify-content: center;
+    }
+    .site-logo video {
+        width: 80px;
+    }
+    /* ボタンコンテナの配置とデザイン調整 */
+        .button-container {
+        position: static;
+        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+	.search-form label {
+	       display: block;
+	       font-size: 16px;
+	       font-weight: bold;
+	       text-align: center;
+	       width: 70%;
+	   }
+    /* 検索フォームのレイアウトを縦方向に変更 */
+        .search-form {
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+        position: static;
+        margin-top: 20px;
+		
+    }
+  /* ボタン　コンソール */
+  	.search-input {
+	       width: 70%;
+	       max-width: 320px;
+	       padding: 10px;
+	       font-size: 14px;
+	   }
+
+	   .search-dropdown {
+	       width: 100%;
+	       max-width: 320px;
+	   }
+
+	   .search-select {
+	       font-size: 16px;
+	       padding: 10px;
+	   }
+
+	   .reset-button,
+	   .search-button {
+	       width: 100%;
+	       max-width: 320px;
+	       padding: 12px;
+	       font-size: 16px;
+	   }
+}
+
+/*=================DICE設定 =================*/
+.dice {
+    position: absolute;
+    width: 90px;
+    height: 90px;
+    opacity: 0.5; 
+    background-size: contain;
+    background-repeat: no-repeat;
+    border-radius: 50%;
+}
+/* DICEの動き */
+.dice1 { background-image: url('../image/dice2.jpg'); animation: move1 18s infinite linear; }
+.dice2 { background-image: url('../image/dice2.jpg'); animation: move2 16s infinite linear; }
+.dice3 { background-image: url('../image/dice2.jpg'); animation: move3 14s infinite linear; }
+.dice4 { background-image: url('../image/dice2.jpg'); animation: move4 12s infinite linear; }
+.dice5 { background-image: url('../image/dice2.jpg'); animation: move5 10s infinite linear; }
+.dice6 { background-image: url('../image/dice2.jpg'); animation: move6 15s infinite linear; }
+.dice7 { background-image: url('../image/dice2.jpg'); animation: move7 12s infinite linear; }
+
+@keyframes move1 {
+    0% { transform: translate(0vw, 0vh) rotate(0); }
+    25% { transform: translate(0vw, -10vh) rotate(90deg); }
+    50% { transform: translate(60vw, 10vh) rotate(180deg); }
+    75% { transform: translate(90vw, -5vh) rotate(270deg); }
+    100% { transform: translate(0vw, 0vh) rotate(360deg); }
+}
+
+@keyframes move2 {
+    0% { transform: translate(100vw, 10vh) rotate(0); }
+    25% { transform: translate(0vw, -15vh) rotate(-90deg); }
+    50% { transform: translate(50vw, 15vh) rotate(-180deg); }
+    75% { transform: translate(20vw, -10vh) rotate(-270deg); }
+    100% { transform: translate(100vw, 10vh) rotate(-360deg); }
+}
+
+@keyframes move3 {
+    0% { transform: translate(0vw, 20vh) rotate(0); }
+    25% { transform: translate(25vw, -20vh) rotate(120deg); }
+    50% { transform: translate(50vw, 20vh) rotate(240deg); }
+    75% { transform: translate(75vw, -15vh) rotate(360deg); }
+    100% { transform: translate(0vw, 20vh) rotate(480deg); }
+}
+
+@keyframes move4 {
+    0% { transform: translate(100vw, -10vh) rotate(0); }
+    25% { transform: translate(70vw, 20vh) rotate(180deg); }
+    50% { transform: translate(40vw, -20vh) rotate(360deg); }
+    75% { transform: translate(10vw, 15vh) rotate(540deg); }
+    100% { transform: translate(100vw, -10vh) rotate(720deg); }
+}
+
+@keyframes move5 {
+    0% { transform: translate(0vw, -15vh) rotate(0); }
+    25% { transform: translate(20vw, 25vh) rotate(100deg); }
+    50% { transform: translate(50vw, -25vh) rotate(200deg); }
+    75% { transform: translate(80vw, 20vh) rotate(300deg); }
+    100% { transform: translate(0vw, -15vh) rotate(400deg); }
+}
+
+@keyframes move6 {
+    0% { transform: translate(100vw, 5vh) rotate(0); }
+    25% { transform: translate(75vw, -10vh) rotate(-110deg); }
+    50% { transform: translate(50vw, 10vh) rotate(-220deg); }
+    75% { transform: translate(25vw, -5vh) rotate(-330deg); }
+    100% { transform: translate(100vw, 5vh) rotate(-440deg); }
+}
+
+@keyframes move7 {
+    0% { transform: translate(50vw, 0vh) rotate(0); }
+    25% { transform: translate(70vw, 30vh) rotate(140deg); }
+    50% { transform: translate(30vw, -30vh) rotate(280deg); }
+    75% { transform: translate(10vw, 10vh) rotate(420deg); }
+    100% { transform: translate(50vw, 0vh) rotate(560deg); }
+}
+/* =============/HEADER 終わり================ */
+
+/*=====================================================INDEX.JSP===================================================*/
+
+/* Reset some basic styles */
+.index-main, .index-main h1, .index-main p, .index-main button {
+    margin: 0;
+    padding: 0;
+    font-family: 'YuzuFont', 'Font2', sans-serif;
+}
+
+/* Full-screen welcome layout with enhanced background */
+.index-main {
+    background: linear-gradient(135deg, #1A2980, #26D0CE);
+    padding: 60px;
+    border-radius: 0;
+    box-shadow: none;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.index-main::before {
+    content: '';
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 10%, transparent 70%);
+    top: -50%;
+    left: -50%;
+    animation: floatBg 8s infinite linear;
+}
+
+@keyframes floatBg {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.index-main h1 {
+    font-size: 50px;
+    margin-bottom: 20px;
+    font-weight: bold;
+    text-shadow: 2px 2px 10px rgba(255, 255, 255, 0.8);
+}
+
+.index-main p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Circular video logo */
+.video {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 5px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+    margin-bottom: 20px;
+}
+
+.video video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.index-main button {
+    color: #fff;
+    text-decoration: none;
+    padding: 12px 20px;
+    border: 2px solid rgba(255, 255, 255, 0.5);
+    border-radius: 8px;
+    background-color: rgba(9, 193, 239, 0.3);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+    position: relative;
+    overflow: hidden;
+    font-size: 20px;
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+}
+
+.index-main button:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    color: #fff !important;
+    border-color: transparent;
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+
+/*======================================================DISPLAYTHREADS.JSP============================================*/
+/* ================= SEARCH FORM ================= */
+
+.search-form {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /*form 右にする */
+    gap: 8px;
+    width: 100%;
+    max-width: 800px; /* 幅max */
+    position: absolute;
+    top: auto;  /* headerの下に設定 */
+    right: 50px;
+	margin-top: 20px;
+}
+.search-form label {
+    display: inline-block;
+    align-items: center;
+    font-size: 30px;
+    color: #113189;
+    text-shadow: 2px 2px 5px rgba(255, 69, 0, 0.5); 
+    margin-left: 25px;
+    position: relative;
+    top: 5px;
+    
+}
+/* 検索input */
+.search-input {
+    padding: 8px;
+    width: 220px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background-color: rgba(251, 251, 251, 0.4);
+    color: #494242;
+    transition: width 0.3s ease-in-out, box-shadow 0.2s ease-in-out;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    box-sizing: content-box;
+}
+
+/* Placeholder */
+.search-input::placeholder {
+    color: rgba(0, 0, 0, 0.3); 
+}
+
+/* holder focus */
+.search-input:focus {
+    border-color: #ffaa00;
+    box-shadow: 0 0 8px rgba(255, 170, 0, 0.7);
+}
+.search-select {
+    padding: 9px;
+    font-size: 12px;
+    border-radius: 8px;
+    border: 2px solid #ccc;
+    background-color: rgba(255, 255, 255, 0.8);
+    color: #494242;
+    outline: none;
+    appearance: none;
+    width: 100%;
+    padding-right: 30px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Dropdown  ▽*/
+.search-dropdown {
+    position: relative;
+    display: inline-block;
+    width: 200px;
+}
+/* Symbol  ▽*/
+.dropdown-icon {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-size: 12px;
+    color: #ea0c0c;
+}
+
+/*  入力リセットボタン */
+.reset-button {
+    padding: 9px 5px;
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background: #999;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.reset-button:hover {
+    background: #7b0d0d;
+}
+
+/*  検索ボタン */
+.search-button {
+    padding: 8px 18px;
+    font-size: 16px;
+    font-weight: bold;
+    color: white;
+    background: orange;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    
+}
+
+.search-button:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+}
+
+
+
+/* ==============================
+   スレッド一覧 Title Container
+   ============================== */
+.content-container {
+    padding-top: 80px; 
+}
+
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    width: 100%;
+    position: relative;
+}
+
+/* スレッド一覧 (Thread List)  */
+.title-container h1 {
+    font-size: 32px; 
+    font-weight: bold;
+    color: #ff6a00; 
+    text-shadow: 3px 3px 8px rgba(255, 105, 0, 0.5); 
+    margin-bottom: 10px;
+}
+
+@media screen and (max-width: 768px) {
+    .title-container h1 {
+        font-size: 28px; 
+}
+
+@media screen and (max-width: 480px) {
+    .title-container {
+        margin-top: 15px; 
+    }
+    .title-container h1 {
+        font-size: 24px; 
+    }
+    .title-container {
+        flex-direction: column; 
+    }
+}
+
+/* ==============================
+   スレッド一覧 
+   ============================== */
+.thread-list-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    width: 100%;
+    margin-top: 20px;
+}
+
+.thread {
+    width: 80%;
+    max-width: 800px; 
+    padding: 15px;
+    margin: 10px 0;
+    background: rgba(255, 255, 255, 0.9);
+    border: 2px solid #ff6a00; 
+    border-radius: 10px;
+    box-shadow: 3px 3px 10px rgba(0, 0, 0, 0.2);
+}
+
+@media screen and (max-width: 768px) {
+    .thread {
+        width: 90%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .thread {
+        width: 95%;
+    }
+}

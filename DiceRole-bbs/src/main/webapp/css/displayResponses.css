@@ -1,0 +1,311 @@
+/* =============== コメント一覧 =============== */
+.content-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    min-height: 100vh;
+    margin-top: 50px;
+}
+
+
+.title-container {
+    width: 100%;
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #ff4500;
+    text-shadow: 4px 4px 10px rgba(255, 69, 0, 0.7);
+    text-transform: uppercase;
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+
+.thread-info-list {
+    width: 90%;
+    text-align: center;
+    margin-bottom: 30px;
+    justify-self: center;
+}
+
+.thread-info-list h1 {
+    font-size: 30px;
+    font-weight: bold;
+    color: rgb(0, 128, 255);
+    margin-bottom: 10px;
+}
+
+.thread-info-list p {
+    font-size: 25px;
+    color: rgb(0, 0, 0);
+	background: #f8f3f3;
+	    padding: 10px;
+	    border-radius: 10px;
+	    margin-bottom: 15px;
+	    border: 1px solid #fffcfc;
+}
+
+.response {
+    width: 100%;
+    max-width: 800px;
+    background: #fff;
+    border-left: 10px solid #ff4500;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    margin: 15px auto;
+    text-align: left;
+    transition: all 0.3s ease-in-out;
+}
+
+/* 作成者名 & 投稿時刻 */
+.creator-container {
+    display: flex;
+    justify-content: space-between; 
+    padding: 10px;
+    border-radius: 9px;
+    margin-bottom: 10px;
+    gap: 20px;
+}
+.creator-number {
+    font-size: 18px;
+    color: #f8214c;
+    /*margin-right: 100px;*/
+}
+.creator-item-warrper{
+	display: flex;
+}
+.creator-item {
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+/* Label */
+.creator-label {
+    font-size: 18px;
+    font-weight: bold;
+    color: #768893;
+    margin-right: 2px;
+	margin-left: 12px;
+}
+
+/* Value */
+.creator-value {
+    font-size: 17px;
+    color: black;
+}
+
+
+.description-container {
+    background: #f8f3f3;
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #fffcfc;
+}
+
+.description {
+    font-size: 18px;
+    color: black;
+	overflow-wrap: anywhere;
+	/*white-space: pre-line;*/
+}
+.not-res-message{
+	text-align: center;
+	font-size:35px;
+	color:red;
+}
+
+
+/* ==============================
+   削除　と　表示　ボタンスタイル
+   ============================== */
+/* (表示) */
+.display-commet-btn {
+    background-color: #28a745; 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.display-comment-btn:hover {
+    background-color: #218838; 
+    transform: scale(1.05);
+}
+
+.display-comment-btn:active {
+    transform: scale(0.95);
+}
+
+/*(表示) */
+.display-btn {
+    background: linear-gradient(135deg, #00c853, #009624); 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.display-btn:hover {
+    background: linear-gradient(135deg, #00e676, #00c853); 
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* (削除)  */
+.delete-btn {
+    background: linear-gradient(135deg, #ff4500, #ff8800); 
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.delete-btn:hover {
+    background: linear-gradient(135deg, #ff6f00, #ff3d00); 
+    transform: scale(1.05);
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Bình luận bị ẩn */
+.deleted-response {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+    opacity: 0.6;
+}
+
+
+/*=============== 投稿フォーム ===============*/
+/* コメント投稿フォーム */
+.post-res-wapper {
+    width: 100%;
+   margin-top: 40px;
+    background-color: #f8f3f3;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+    border: 1px solid #e0e0e0;
+}
+
+/* フォームタイトル */
+.post-nav-container {
+    font-size: 32px;
+    color: #ff4500;
+    text-shadow: 2px 2px 5px rgba(255, 69, 0, 0.5);
+    text-align: center;
+    margin-bottom: 20px;
+
+}
+
+/* 入力エリア */
+.post-textarea {
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.post-textarea p {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #113189;
+    font-weight: bold;
+    text-align: left;
+}
+
+.username textarea,
+.comment textarea {
+    width: 90%;
+    max-width: 800px;
+    padding: 10px;
+	height: 45px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+    outline: none;
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    resize: none;
+    transition: all 0.3s ease-in-out;
+}
+
+.username textarea:focus,
+.comment textarea:focus {
+    border-color: #ffaa00;
+    box-shadow: 0 0 8px rgba(255, 170, 0, 0.7);
+}
+
+/* 送信ボタン */
+.post-res-button {
+    font-size: 20px;
+    padding: 12px 16px;
+    background-color: orange;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+    align-self: flex-start;
+}
+
+.post-res-button:hover {
+    background: linear-gradient(135deg, #ff6a00, #ee0979);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* エラーメッセージ */
+.null-comment-message {
+    color: #d72638;
+    text-align: center;
+    font-size: 40px;
+    margin: 15px 0 30px;
+}
+
+.post-res-wapper p{
+	color: #d72638;
+	text-align: center;
+	font-size: 18px;
+	margin-top: 15px;
+}
+textarea::placeholder,
+input::placeholder {
+    color: rgba(0, 0, 0, 0.3);
+    font-style: italic;
+}
+/* レスポンシブ対応 */
+@media screen and (max-width: 768px) {
+    .post-res-wapper {
+        padding: 20px;
+    }
+
+    .post-nav-container {
+        font-size: 28px;
+    }
+
+    .post-res-button {
+        font-size: 18px;
+    }
+
+    .username textarea,
+    .comment textarea {
+        width: 100%;
+    }
+}
